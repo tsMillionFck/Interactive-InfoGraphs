@@ -1,0 +1,337 @@
+:root {
+  --bg-main: #f8f9fa; /* Very light grey */
+  --panel-bg: #ffffff; /* Pure white */
+  --text-primary: #111827; /* Near Black */
+  --text-secondary: #6b7280; /* Grey */
+  --accent-blue: #2563eb; /* Professional Blue */
+  --accent-red: #dc2626; /* Alert Red */
+  --border: #e5e7eb;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-layout {
+  display: flex;
+  height: 100%;
+}
+
+/* --- LEFT: VISUALIZER --- */
+.viz-container {
+  flex: 2; /* Takes up 2/3rds of screen */
+  position: relative;
+  background-color: #ffffff; /* White canvas for contrast */
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Find .orbit-system and .earth and REPLACE with this: */
+
+.orbit-system {
+  width: 600px; /* Increased from 500px */
+  height: 600px;
+  position: relative;
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 50%;
+  border: 1px dashed #d1d5db;
+}
+
+.earth {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* NEW SIZE: 120px (Was 60px) */
+  width: 120px;
+  height: 120px;
+
+  background-color: var(--accent-blue);
+  border-radius: 50%;
+  z-index: 2;
+  border: 6px solid #dbeafe; /* Thicker border */
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.2); /* Soft glow */
+}
+/* Dots need to be darker to show up on white */
+.debris-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: orbit 20s linear infinite;
+}
+
+/* --- BOTTOM: TIMELINE AXIS --- */
+.timeline-container {
+  width: 80%;
+  margin-top: 40px;
+  padding: 20px;
+}
+
+input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.tick span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  position: relative;
+}
+/* Add little tick marks */
+.tick span::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 8px;
+  background: #9ca3af;
+}
+
+/* --- RIGHT: INFO PANEL --- */
+.info-panel {
+  flex: 1; /* Takes 1/3rd of screen */
+  background: var(--panel-bg);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+#year-display {
+  font-size: 4rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.stat-card {
+  padding: 1.5rem;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.big-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: var(--accent-blue);
+}
+
+/* Chart Controls inside card */
+.chart-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.btn-chart {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-chart:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.btn-chart.active {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: white;
+}
+
+/* Visual Chart inside the card */
+.chart-container {
+  position: relative;
+  height: 200px;
+  width: 100%;
+}
+
+.chart-hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 0.5rem;
+  font-style: italic;
+  min-height: 1.2em; /* prevent layout jump */
+}
+
+/* Info Group */
+.info-group h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.info-group p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  font-size: 0.9rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot.blue {
+  background: var(--accent-blue);
+}
+.dot.red {
+  background: var(--accent-red);
+}
+
+/* --- ANIMATION --- */
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg);
+  }
+}
+
+/* --- DOCS BUTTON --- */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.btn-docs {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-decoration: none;
+  border: 1px solid var(--accent-blue);
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-docs:hover {
+  background: var(--accent-blue);
+  color: white;
+}
+
+/* --- MOBILE RESPONSIVENESS (The Patch) --- */
+@media (max-width: 768px) {
+  /* 1. Stack the Layout */
+  .main-layout {
+    flex-direction: column; /* Top to Bottom */
+    height: 100vh; /* Fixed height for viewport */
+    overflow: hidden; /* Prevent body scroll */
+  }
+
+  /* 2. Adjust the Visualizer Size */
+  .viz-container {
+    flex: 1; /* Variable height based on remaining space */
+    min-height: 50%;
+    padding: 20px 0;
+    justify-content: center;
+  }
+
+  .orbit-system {
+    width: 280px; /* Shrink to fit smaller phones */
+    height: 280px;
+    margin: 0 auto;
+  }
+
+  .earth {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* 3. The Info Panel */
+  .info-panel {
+    flex: 1; /* Take remaining space */
+    height: auto;
+    padding: 1.5rem;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+    overflow-y: auto; /* Allow scrolling inside panel if needed */
+  }
+
+  #year-display {
+    font-size: 2.5rem;
+  }
+
+  .big-number {
+    font-size: 1.75rem;
+    margin: 0.25rem 0;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .subtitle {
+    margin-bottom: 0;
+  }
+
+  /* 4. Timeline Adjustment */
+  .timeline-container {
+    width: 90%;
+    margin-top: 15px;
+    padding: 10px;
+  }
+
+  /* Hide some tick labels on mobile to prevent crowding */
+  .tick:nth-child(even) {
+    display: none;
+  }
+}

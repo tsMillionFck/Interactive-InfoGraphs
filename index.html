@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit Data Visualization</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-layout">
+      <section class="viz-container">
+        <div class="orbit-system">
+          <div class="earth"></div>
+          <div id="debris-field"></div>
+        </div>
+
+        <div class="timeline-container">
+          <input
+            type="range"
+            id="time-slider"
+            min="0"
+            max="6"
+            step="1"
+            value="0"
+          />
+          <div class="timeline-labels">
+            <div class="tick"><span>1960</span></div>
+            <div class="tick"><span>1970</span></div>
+            <div class="tick"><span>1980</span></div>
+            <div class="tick"><span>1990</span></div>
+            <div class="tick"><span>2000</span></div>
+            <div class="tick"><span>2010</span></div>
+            <div class="tick"><span>2020</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-panel">
+        <div class="header-group">
+          <div class="header-top">
+            <p class="subtitle">ORBITAL DEBRIS TRACKER</p>
+            <a href="docs.html" class="btn-docs">DOCS</a>
+          </div>
+          <h1 id="year-display">1960</h1>
+        </div>
+
+        <div class="stat-card">
+          <div class="chart-controls">
+            <button class="btn-chart active" data-type="line">Line</button>
+            <button class="btn-chart" data-type="bar">Bar</button>
+            <button class="btn-chart" data-type="pie">Pie</button>
+          </div>
+          <div class="chart-container">
+            <canvas id="debrisChart"></canvas>
+          </div>
+          <p id="chart-hint" class="chart-hint"></p>
+        </div>
+
+        <div class="info-group">
+          <h3>Key Milestone</h3>
+          <h4 id="event-display">The Dawn of Spaceflight</h4>
+          <p id="desc-display">
+            Sputnik 1 launches. The orbit is effectively pristine.
+          </p>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <span class="dot blue"></span> Active Satellites
+          </div>
+          <div class="legend-item">
+            <span class="dot red"></span> Debris / Junk
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
